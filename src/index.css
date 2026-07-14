@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  /* Set dark mode variant to trigger on the .dark class */
+  --variant-dark: class;
+  
+  /* Primary & Accent custom colors */
+  --color-brand-indigo: #6366f1;
+  --color-brand-violet: #8b5cf6;
+  --color-brand-teal: #14b8a6;
+  --color-brand-cyan: #06b6d4;
+  
+  /* Background gradients */
+  --bg-gradient-radial: radial-gradient(var(--tw-gradient-stops));
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+  
+  body {
+    font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    @apply transition-colors duration-300 antialiased;
+    background-color: #f8fafc; /* light bg */
+    color: #0f172a; /* light text */
+  }
+
+  body.dark {
+    background-color: #090d16; /* dark bg */
+    color: #f8fafc; /* dark text */
+  }
+}
+
+/* Custom Utilities */
+@utility glass-nav {
+  backdrop-filter: blur(16px);
+  background-color: rgba(255, 255, 255, 0.75);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  .dark & {
+    background-color: rgba(9, 13, 22, 0.75);
+    border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+  }
+}
+
+@utility glass-card {
+  backdrop-filter: blur(12px);
+  background-color: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+  .dark & {
+    background-color: rgba(17, 24, 39, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+  }
+}
+
+@utility text-gradient-indigo-teal {
+  background: linear-gradient(135deg, #6366f1 0%, #14b8a6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility text-gradient-indigo-violet {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility text-gradient-cyan-teal {
+  background: linear-gradient(135deg, #06b6d4 0%, #14b8a6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hide scrollbar but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
